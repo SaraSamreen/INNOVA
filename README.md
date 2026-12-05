@@ -25,6 +25,10 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 
 <sub>Enhanced showcase based on application screenshots.</sub>
 
+![Market Analyzer and video editor showcase](docs/images/market-editor.jpg)
+
+<sub>Enhanced presentation based on application screenshots. Market analysis uses rule-based processing and Google Trends data.</sub>
+
 ## Engineering highlights
 
 - **Script-to-video pipeline.** Express routes connect OpenAI script generation with HeyGen avatar rendering. The React client handles avatar and voice selection and polls generation status until the output is available.
