@@ -1,12 +1,22 @@
-# INNOVA
+# INNOVA — AI-Powered Marketing & Video Creation Platform
 
-**An AI-assisted marketing workspace for taking a product idea from research to short-form content.**
+**From product idea to publish-ready content, in one workspace.**
 
-INNOVA brings script writing, avatar video generation, video editing, product imagery, Instagram publishing, and team chat into one React application.
+`React` · `Node.js` · `Express` · `Python` · `MongoDB` · `Firebase` · `Supabase` · `FFmpeg` · `Stripe`
+
+INNOVA is an end-to-end marketing platform that brings AI-assisted content generation, avatar video production, product imagery, social publishing, market research, and real-time team communication together in one workspace.
+
+## Engineering highlights
+
+- **Built a script-to-video pipeline** that transforms product details into marketing scripts with OpenAI and submits avatar and voice selections to HeyGen for narrated video generation.
+- **Engineered an in-app video studio** with server-side FFmpeg processing for trimming, clip assembly, text overlays, filters, and export.
+- **Developed a market research tool** that uses Google Trends data to compare search interest, identify recent changes, and surface related queries through rule-based analysis.
+- **Integrated Instagram publishing and scheduling**, including caption and hashtag suggestions, and built real-time team chat with Socket.IO.
+- **Implemented a template library and payment flow** with Stripe payment intents, alongside product imagery and background-generation tools.
 
 ![INNOVA product showcase](docs/images/innova-showcase.png)
 
-> Product showcase composed from screenshots of the application.
+> A visual tour of INNOVA’s video editor, avatar generator, and Instagram publishing workflow.
 
 [Watch the demo](public/videos/home-video.mp4) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started)
 
