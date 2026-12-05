@@ -1,70 +1,50 @@
-# Getting Started with Create React App
+# INNOVA
+### AI-Powered Marketing & Video Creation Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+INNOVA brings content generation, avatar video production, product imagery, market research, and Instagram publishing into one workspace. Built with React, Node.js, and Python, it helps creators move from product ideas to marketing assets while keeping editing and team communication in the same application.
 
-## Available Scripts
+## Core capabilities
 
-In the project directory, you can run:
+| Capability | What users can do |
+| --- | --- |
+| **AI video creation** | Generate a marketing script from product details, select an avatar and voice, and create a narrated video. |
+| **Video editing** | Trim and combine clips, add text overlays, adjust visual filters, and export edited footage. |
+| **Reel templates** | Customize advertisement and ecommerce scenes through a template library with free and premium options. |
+| **Product studio** | Work with product staging, image enhancement, backgrounds, logos, and posters. |
+| **Market research** | Compare Google Trends search interest, inspect recent changes, and discover related queries. |
+| **Instagram publishing** | Prepare captions and hashtag suggestions, publish images, or schedule posts. |
+| **Team chat** | Exchange messages in real time within the workspace. |
 
-### `npm start`
+## Product gallery
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Creation and publishing
+![INNOVA video editor, avatar generator, and Instagram publishing](docs/images/innova-showcase.jpg)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Product studio and templates
+![Product studio, reel creation, template library and avatar video](docs/images/innova-workflows.jpg)
 
-### `npm test`
+### Market research and editing
+![Market Analyzer and video editor](docs/images/market-editor.jpg)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Engineering highlights
 
-### `npm run build`
+- **Script-to-video pipeline.** Express routes connect OpenAI script generation with HeyGen avatar rendering. The React client handles avatar and voice selection and polls generation status until the output is available.
+- **Server-side video processing.** The editing interface sends media and editing parameters to an FFmpeg pipeline for trimming, clip assembly, overlays, filters, and export.
+- **Search-interest analysis.** A Flask service retrieves Google Trends data through `pytrends`, calculates average interest and recent growth, and produces reports using rule-based query classification.
+- **Publishing and scheduling.** Instagram API routes support image publishing and scheduled posts, with a background scheduler and a separate hashtag-generation service.
+- **Real-time communication and payments.** Socket.IO supports team chat, while Stripe payment intents and purchase records support access to premium templates.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Technology
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, React Router, Tailwind CSS |
+| Backend | Node.js, Express, Python, Flask, Socket.IO |
+| Data and cloud | MongoDB, Firebase, Supabase |
+| AI and research | OpenAI, HeyGen, Google Trends, Gemini integrations |
+| Media and publishing | FFmpeg, Sharp, Instagram Graph API |
+| Payments | Stripe |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Architecture
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
