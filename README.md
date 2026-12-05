@@ -3,7 +3,7 @@
 
 INNOVA brings content generation, avatar video production, product imagery, market research, and Instagram publishing into one workspace. Built with React, Node.js, and Python, it helps creators move from product ideas to marketing assets while keeping editing and team communication in the same application.
 
-![INNOVA video editor, avatar generator, and Instagram publishing](docs/images/innova-showcase.png)
+![INNOVA video editor, avatar generator, and Instagram publishing](docs/images/innova-showcase.jpg)
 
 <sub>Showcase composed and enhanced from application screenshots.</sub>
 
@@ -21,7 +21,7 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 
 ## Inside INNOVA
 
-![Product studio, reel creation, template library, and avatar video](docs/images/innova-workflows.png)
+![Product studio, reel creation, template library, and avatar video](docs/images/innova-workflows.jpg)
 
 <sub>Enhanced showcase based on application screenshots.</sub>
 
