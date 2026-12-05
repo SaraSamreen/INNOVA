@@ -353,15 +353,13 @@ export default function Home() {
       
       <div className="py-16 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#3E8EDE] mb-6">Transform Idea to Visual</h1>
+          <h1 className="text-5xl md:text-6xl font-bold text-[#3E8EDE] mb-6">Create your next marketing reel</h1>
           <p className="text-lg md:text-xl text-[#374151] mb-12 max-w-4xl mx-auto leading-relaxed">
-            Effortlessly craft viral Instagram reels with InVideo's AI-driven reel generator.  
-            Simply choose a topic, and the AI will generate your script, design scenes, add voiceovers,  
-            and create subtitles—all automatically.  
-            Produce high-quality, engaging reels in just minutes!
+            Turn a product idea into a script and a narrated video. Edit your reel,
+            refine it with templates, and prepare your campaign for Instagram.
           </p>
           <div className="max-w-4xl mx-auto rounded-[14px] overflow-hidden shadow-2xl">
-            <video controls autoPlay muted loop className="w-full">
+            <video controls playsInline preload="metadata" className="w-full">
               <source src="/videos/home-video.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
