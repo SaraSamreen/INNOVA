@@ -16,13 +16,9 @@ INNOVA is an end-to-end marketing platform that brings AI-assisted content gener
 
 ![INNOVA product showcase](docs/images/innova-showcase.png)
 
-> A visual tour of INNOVA’s video editor, avatar generator, and Instagram publishing workflow.
+> AI-edited showcase based on screenshots of the video editor, avatar generator, and Instagram publishing workflow.
 
 [Watch the demo](public/videos/home-video.mp4) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started)
-
-## The idea
-
-A small team often needs multiple tools to research a topic, write a script, create a video, and prepare a social post. INNOVA explores bringing those steps into one workspace. A creator can start with a product, produce a narrated avatar video, refine footage, and prepare an Instagram post.
 
 ## Features
 
@@ -47,16 +43,18 @@ The [avatar generator](src/Dashboard/componentsD/AvatarVideoGenerator.js) and [a
 
 ## Architecture
 
-```text
-React application
-  ├── Express / Node.js API
-  │     ├── OpenAI + HeyGen        script and avatar video
-  │     ├── FFmpeg                 video processing
-  │     ├── Instagram Graph API    publishing and scheduling
-  │     ├── Socket.IO              real-time chat
-  │     └── MongoDB + Stripe       users, messages and purchases
-  ├── Flask + pytrends             market research
-  └── Firebase + Supabase SDKs     authentication and media integrations
+```mermaid
+flowchart LR
+    UI["React workspace"] --> API["Node.js / Express API"]
+    UI --> Research["Flask market analyzer"]
+    UI --> Cloud["Firebase and Supabase"]
+    Research --> Trends["Google Trends via pytrends"]
+    API --> AI["OpenAI and HeyGen"]
+    API --> Media["FFmpeg video processing"]
+    API --> Social["Instagram publishing"]
+    API --> Data["MongoDB"]
+    API --> Stripe["Stripe payments"]
+    UI <-->|"Real-time chat"| API
 ```
 
 The project also includes a separate Python avatar service and integrations for image generation. See [React routes](src/App.js), the [Express server](server/server.js), and [Flask market analyzer](backend/app.py) for entry points.
@@ -105,4 +103,4 @@ These are useful starting points for making the project easier to run and deploy
 
 ## Project status
 
-INNOVA is a portfolio project exploring an end-to-end marketing workflow. Before a public deployment, the admin and media routes, payment confirmation, and chat authorization need security hardening. See the code for the current behavior of individual integrations.
+INNOVA brings together an end-to-end marketing workflow. Before a public deployment, the admin and media routes, payment confirmation, and chat authorization need security hardening. See the code for the current behavior of individual integrations.
