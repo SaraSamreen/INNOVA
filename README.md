@@ -44,16 +44,9 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 | Media and publishing | FFmpeg, Sharp, Instagram Graph API |
 | Payments | Stripe |
 
-## Explore the implementation
+## Architecture
 
-| Area | Entry point |
-| --- | --- |
-| Application screens | [React routes](src/App.js) |
-| API and real-time events | [Express server](server/server.js) |
-| Avatar generation | [Avatar API](server/routes/avatarVideoroutes.js) |
-| Video processing | [FFmpeg routes](server/routes/video.js) |
-| Market analyzer | [Flask service](backend/app.py) |
-| Instagram scheduler | [Scheduling service](server/services/instagramScheduler.js) |
+![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
 
 <details>
 <summary><strong>Local development notes</strong></summary>
