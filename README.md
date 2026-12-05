@@ -26,8 +26,6 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ### Market research and editing
 ![Market Analyzer and video editor](docs/images/market-editor.jpg)
 
-<sub>Visuals are enhanced compositions of application screenshots. Market analysis uses Google Trends data and rule-based processing.</sub>
-
 ## Engineering highlights
 
 - **Script-to-video pipeline.** Express routes connect OpenAI script generation with HeyGen avatar rendering. The React client handles avatar and voice selection and polls generation status until the output is available.
@@ -50,14 +48,3 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ## Architecture
 
 ![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
-
-<details>
-<summary><strong>Local development notes</strong></summary>
-
-The frontend and Express server have separate dependency installs. Run `npm ci` at the repository root and in `server/`. Each starts with `npm start` in its own directory. Python dependencies are listed in [backend/requirements.txt](backend/requirements.txt).
-
-MongoDB, FFmpeg, and credentials for the relevant external integrations are required. Local setup currently needs corrections to the avatar route import casing, the root Python startup script, and conflicting service ports and hardcoded URLs. These must be resolved before running the complete workflow.
-
-The admin and media routes, payment confirmation, and chat authorization also need hardening before public deployment.
-
-</details>
