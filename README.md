@@ -19,16 +19,6 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 | **Instagram publishing** | Prepare captions and hashtag suggestions, publish images, or schedule posts. |
 | **Team chat** | Exchange messages in real time within the workspace. |
 
-## Inside INNOVA
-
-![Product studio, reel creation, template library, and avatar video](docs/images/innova-workflows.jpg)
-
-<sub>Enhanced showcase based on application screenshots.</sub>
-
-![Market Analyzer and video editor showcase](docs/images/market-editor.jpg)
-
-<sub>Enhanced presentation based on application screenshots. Market analysis uses rule-based processing and Google Trends data.</sub>
-
 ## Engineering highlights
 
 - **Script-to-video pipeline.** Express routes connect OpenAI script generation with HeyGen avatar rendering. The React client handles avatar and voice selection and polls generation status until the output is available.
@@ -51,6 +41,26 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ## Architecture
 
 ![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
+
+## Product gallery
+
+<details>
+<summary><strong>Product studio, reel creation and templates</strong></summary>
+
+![Product studio, reel creation, template library and avatar video](docs/images/innova-workflows.jpg)
+
+</details>
+
+<details>
+<summary><strong>Market Analyzer and video editor</strong></summary>
+
+![Market Analyzer and video editor](docs/images/market-editor.jpg)
+
+The Market Analyzer uses Google Trends data with rule-based analysis.
+
+</details>
+
+<sub>Gallery visuals are enhanced compositions of application screenshots.</sub>
 
 <details>
 <summary><strong>Local development notes</strong></summary>
