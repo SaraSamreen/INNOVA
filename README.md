@@ -23,8 +23,8 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ### Product studio and templates
 ![Product studio, reel creation, template library and avatar video](docs/images/innova-workflows.jpg)
 
-### Market research and editing
-![Market Analyzer and video editor](docs/images/market-editor.jpg)
+### Market research
+![Market Search Analyzer](docs/images/market-analyzer.jpg)
 
 ## Engineering highlights
 
