@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# Innova
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**An AI marketing workspace for turning product ideas into short-form campaigns.**
 
-## Available Scripts
+Start with a product or topic, draft a script, generate an avatar video with narration, and refine it in an editing studio. Innova also brings market research, team chat, and Instagram publishing into the same workspace.
 
-In the project directory, you can run:
+[Watch the product demo](public/videos/home-video.mp4) · [Engineering highlights](#engineering-highlights) · [Run locally](#run-locally)
 
-### `npm start`
+## What you can do
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Stage | What Innova provides |
+| --- | --- |
+| Research | Explore market trends and competitor insights before deciding what to create. |
+| Create | Generate marketing scripts, narrated avatar videos, posters, and logos. |
+| Edit | Start with a reel template or work with uploaded clips. Trim footage, insert clips, and add text before export. |
+| Publish | Generate hashtag suggestions and publish or schedule Instagram posts. |
+| Collaborate | Use real-time chat to discuss campaign work with teammates. |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Engineering highlights
 
-### `npm test`
+- **Script to avatar video.** The React avatar generator connects to an AI service through the Express API. Script generation and avatar rendering are separate steps in the workflow. [Avatar generator](src/Dashboard/componentsD/AvatarVideoGenerator.js) · [API entry point](server/server.js)
+- **Browser editor with server-side rendering.** The editor collects media and edit decisions. The Express video route uses FFmpeg to trim source footage and assemble clips for export. [Editor](src/video-editor/video.js) · [Video processing](server/routes/video.js)
+- **Research and publishing.** The market analyzer supports researching trends, while the Instagram routes handle hashtag suggestions, publishing, and scheduling. [Market analyzer](src/DesignProduct/MarketSearchAnalyzer.js) · [Instagram routes](server/routes/instagram.js)
+- **Real-time chat and paid templates.** Chat uses Socket.IO, and the payment routes use Stripe payment intents and track template purchases. [Chat](src/Chat/Chat.js) · [Payments](server/routes/payment.js)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How it fits together
 
-### `npm run build`
+| Layer | Technology and role |
+| --- | --- |
+| Web app | React and React Router provide the dashboard, creation tools, editors, and publishing screens. |
+| Application server | Node.js and Express serve API routes. Socket.IO handles real-time chat, and FFmpeg handles video processing. |
+| Data and integrations | The server connects to MongoDB. Firebase and Supabase SDKs are included in the app, and Stripe handles payments. |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Start with the [application routes](src/App.js) to see how the workspace is organized, or the [server entry point](server/server.js) to trace a request into the backend.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The frontend and Express server have separate dependency installs. From the repository root, run these in separate terminals.
 
-### `npm run eject`
+```bash
+npm ci
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+cd server
+npm ci
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The frontend defaults to `http://localhost:3000` and Express to port `5000`. Configure the server with a MongoDB connection string (`ATLAS_URI` or `MONGODB_URI`), `JWT_SECRET`, and credentials for the integrations you intend to use. Install FFmpeg for video processing. AI generation, payments, and Instagram publishing require their respective service accounts and configuration. The linked demo is the quickest way to review the project without configuring those services.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
