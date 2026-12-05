@@ -19,6 +19,12 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 | **Instagram publishing** | Prepare captions and hashtag suggestions, publish images, or schedule posts. |
 | **Team chat** | Exchange messages in real time within the workspace. |
 
+## Inside INNOVA
+
+![Product studio, reel creation, template library, and avatar video](docs/images/innova-workflows.png)
+
+<sub>Enhanced showcase based on application screenshots.</sub>
+
 ## Engineering highlights
 
 - **Script-to-video pipeline.** Express routes connect OpenAI script generation with HeyGen avatar rendering. The React client handles avatar and voice selection and polls generation status until the output is available.
