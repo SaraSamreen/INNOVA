@@ -1,52 +1,98 @@
-# Innova
+# INNOVA
 
-**An AI marketing workspace for turning product ideas into short-form campaigns.**
+**An AI-assisted marketing workspace for taking a product idea from research to short-form content.**
 
-Start with a product or topic, draft a script, generate an avatar video with narration, and refine it in an editing studio. Innova also brings market research, team chat, and Instagram publishing into the same workspace.
+INNOVA brings script writing, avatar video generation, video editing, product imagery, Instagram publishing, and team chat into one React application.
 
-[Watch the product demo](public/videos/home-video.mp4) · [Engineering highlights](#engineering-highlights) · [Run locally](#run-locally)
+![INNOVA product showcase](docs/images/innova-showcase.png)
 
-## What you can do
+> Product showcase composed from screenshots of the application.
 
-| Stage | What Innova provides |
+[Watch the demo](public/videos/home-video.mp4) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started)
+
+## The idea
+
+A small team often needs multiple tools to research a topic, write a script, create a video, and prepare a social post. INNOVA explores bringing those steps into one workspace. A creator can start with a product, produce a narrated avatar video, refine footage, and prepare an Instagram post.
+
+## Features
+
+| Workflow | What the project implements |
 | --- | --- |
-| Research | Explore market trends and competitor insights before deciding what to create. |
-| Create | Generate marketing scripts, narrated avatar videos, posters, and logos. |
-| Edit | Start with a reel template or work with uploaded clips. Trim footage, insert clips, and add text before export. |
-| Publish | Generate hashtag suggestions and publish or schedule Instagram posts. |
-| Collaborate | Use real-time chat to discuss campaign work with teammates. |
+| **Script and avatar video** | Write a script or generate one from product details using OpenAI, select a HeyGen avatar and voice, and poll for the finished video. |
+| **Video editor** | Upload footage, trim and combine clips, add text overlays and filters, and export through a server-side FFmpeg pipeline. |
+| **Reel templates** | Browse advertisement and ecommerce templates, edit scenes, and explore a quick-reel workflow. Premium templates use a Stripe payment flow. |
+| **Product studio** | Explore product staging, image enhancement, background generation, logo, and poster tools. |
+| **Market analyzer** | Use Google Trends data through `pytrends` to compare search interest and related queries. Query classification and written summaries are rule-based. |
+| **Instagram** | Prepare a caption, generate hashtag suggestions, publish an image, or schedule a post. |
+| **Collaboration** | Exchange messages through a Socket.IO-powered chat interface. |
 
-## Engineering highlights
+## How the avatar workflow works
 
-- **Script to avatar video.** The React avatar generator connects to an AI service through the Express API. Script generation and avatar rendering are separate steps in the workflow. [Avatar generator](src/Dashboard/componentsD/AvatarVideoGenerator.js) · [API entry point](server/server.js)
-- **Browser editor with server-side rendering.** The editor collects media and edit decisions. The Express video route uses FFmpeg to trim source footage and assemble clips for export. [Editor](src/video-editor/video.js) · [Video processing](server/routes/video.js)
-- **Research and publishing.** The market analyzer supports researching trends, while the Instagram routes handle hashtag suggestions, publishing, and scheduling. [Market analyzer](src/DesignProduct/MarketSearchAnalyzer.js) · [Instagram routes](server/routes/instagram.js)
-- **Real-time chat and paid templates.** Chat uses Socket.IO, and the payment routes use Stripe payment intents and track template purchases. [Chat](src/Chat/Chat.js) · [Payments](server/routes/payment.js)
+1. The React form accepts a script or product details.
+2. The Express API requests a marketing script from OpenAI when the user chooses product-based generation.
+3. The user selects a HeyGen avatar and voice. The server submits a video generation request.
+4. The frontend polls for the video's status and displays the result when it is ready.
 
-## How it fits together
+The [avatar generator](src/Dashboard/componentsD/AvatarVideoGenerator.js) and [avatar routes](server/routes/avatarVideoroutes.js) show the client and API sides of this flow.
 
-| Layer | Technology and role |
-| --- | --- |
-| Web app | React and React Router provide the dashboard, creation tools, editors, and publishing screens. |
-| Application server | Node.js and Express serve API routes. Socket.IO handles real-time chat, and FFmpeg handles video processing. |
-| Data and integrations | The server connects to MongoDB. Firebase and Supabase SDKs are included in the app, and Stripe handles payments. |
+## Architecture
 
-Start with the [application routes](src/App.js) to see how the workspace is organized, or the [server entry point](server/server.js) to trace a request into the backend.
+```text
+React application
+  ├── Express / Node.js API
+  │     ├── OpenAI + HeyGen        script and avatar video
+  │     ├── FFmpeg                 video processing
+  │     ├── Instagram Graph API    publishing and scheduling
+  │     ├── Socket.IO              real-time chat
+  │     └── MongoDB + Stripe       users, messages and purchases
+  ├── Flask + pytrends             market research
+  └── Firebase + Supabase SDKs     authentication and media integrations
+```
 
-## Run locally
+The project also includes a separate Python avatar service and integrations for image generation. See [React routes](src/App.js), the [Express server](server/server.js), and [Flask market analyzer](backend/app.py) for entry points.
 
-The frontend and Express server have separate dependency installs. From the repository root, run these in separate terminals.
+## Tech stack
+
+**Frontend:** React, React Router, Tailwind CSS, Socket.IO client  
+**Backend:** Node.js, Express, Python, Flask, Socket.IO  
+**Data and services:** MongoDB, Firebase, Supabase, OpenAI, HeyGen, Google Trends, Instagram Graph API, Stripe  
+**Media:** FFmpeg, Sharp, background removal and image-generation integrations
+
+## Getting started
+
+The repository contains a React frontend, an Express server, and Python services. A local setup requires Node.js and npm, Python, MongoDB, FFmpeg, and credentials for the integrations you want to try.
+
+Install the JavaScript dependencies in the project root and server directory:
 
 ```bash
 npm ci
-npm start
-```
-
-```bash
 cd server
 npm ci
-npm start
 ```
 
-The frontend defaults to `http://localhost:3000` and Express to port `5000`. Configure the server with a MongoDB connection string (`ATLAS_URI` or `MONGODB_URI`), `JWT_SECRET`, and credentials for the integrations you intend to use. Install FFmpeg for video processing. AI generation, payments, and Instagram publishing require their respective service accounts and configuration. The linked demo is the quickest way to review the project without configuring those services.
+Install the Python dependencies in a virtual environment using [backend/requirements.txt](backend/requirements.txt). The Express server reads settings including `ATLAS_URI` or `MONGODB_URI`, `JWT_SECRET`, and the relevant provider keys, such as `OPENAI_API_KEY`, `HEYGEN_API_KEY`, `STRIPE_SECRET_KEY`, and Instagram credentials. Firebase client settings use `REACT_APP_FIREBASE_*` variables.
 
+The frontend starts with `npm start` at the project root and Express starts with `npm start` in `server`. The market analyzer is implemented in `backend/app.py`.
+
+### Current setup limitations
+
+A fresh checkout needs some configuration work before the full system can run:
+
+- On case-sensitive systems, the Express import `avatarVideoRoutes` differs from the tracked filename `avatarVideoroutes.js`.
+- The root `backend` script references `product:app`, but the market analyzer is in `backend/app.py`.
+- The Flask market analyzer and Express both default to port 5000, while several frontend requests use hardcoded localhost URLs.
+- External services require their own accounts and credentials. The repository does not yet provide a complete environment example.
+
+These are useful starting points for making the project easier to run and deploy. The [demo](public/videos/home-video.mp4) and screenshots provide a quick product tour.
+
+## Repository guide
+
+- [`src/`](src) — React screens and user workflows
+- [`server/routes/`](server/routes) — Express API routes
+- [`server/services/`](server/services) — Instagram scheduling and hashtag generation
+- [`backend/app.py`](backend/app.py) — Google Trends market analyzer
+- [`backend/avatar_server.py`](backend/avatar_server.py) — additional Python service
+
+## Project status
+
+INNOVA is a portfolio project exploring an end-to-end marketing workflow. Before a public deployment, the admin and media routes, payment confirmation, and chat authorization need security hardening. See the code for the current behavior of individual integrations.
