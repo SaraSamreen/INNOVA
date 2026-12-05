@@ -3,10 +3,6 @@
 
 INNOVA brings content generation, avatar video production, product imagery, market research, and Instagram publishing into one workspace. Built with React, Node.js, and Python, it helps creators move from product ideas to marketing assets while keeping editing and team communication in the same application.
 
-![INNOVA video editor, avatar generator, and Instagram publishing](docs/images/innova-showcase.jpg)
-
-<sub>Showcase composed and enhanced from application screenshots.</sub>
-
 ## Core capabilities
 
 | Capability | What users can do |
@@ -18,6 +14,19 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 | **Market research** | Compare Google Trends search interest, inspect recent changes, and discover related queries. |
 | **Instagram publishing** | Prepare captions and hashtag suggestions, publish images, or schedule posts. |
 | **Team chat** | Exchange messages in real time within the workspace. |
+
+## Product gallery
+
+### Creation and publishing
+![INNOVA video editor, avatar generator, and Instagram publishing](docs/images/innova-showcase.jpg)
+
+### Product studio and templates
+![Product studio, reel creation, template library and avatar video](docs/images/innova-workflows.jpg)
+
+### Market research and editing
+![Market Analyzer and video editor](docs/images/market-editor.jpg)
+
+<sub>Visuals are enhanced compositions of application screenshots. Market analysis uses Google Trends data and rule-based processing.</sub>
 
 ## Engineering highlights
 
@@ -41,26 +50,6 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ## Architecture
 
 ![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
-
-## Product gallery
-
-<details>
-<summary><strong>Product studio, reel creation and templates</strong></summary>
-
-![Product studio, reel creation, template library and avatar video](docs/images/innova-workflows.jpg)
-
-</details>
-
-<details>
-<summary><strong>Market Analyzer and video editor</strong></summary>
-
-![Market Analyzer and video editor](docs/images/market-editor.jpg)
-
-The Market Analyzer uses Google Trends data with rule-based analysis.
-
-</details>
-
-<sub>Gallery visuals are enhanced compositions of application screenshots.</sub>
 
 <details>
 <summary><strong>Local development notes</strong></summary>
