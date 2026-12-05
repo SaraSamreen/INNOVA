@@ -3,6 +3,14 @@
 
 INNOVA brings content generation, avatar video production, product imagery, market research, and Instagram publishing into one workspace. Built with React, Node.js, and Python, it helps creators move from product ideas to marketing assets while keeping editing and team communication in the same application.
 
+**From product idea to marketing content — in one integrated workspace.**
+
+[Product gallery](#product-gallery) · [Engineering highlights](#engineering-highlights) · [Architecture](#architecture) · [Local setup](#local-setup)
+
+## The workflow
+
+INNOVA connects the stages of a content-creation workflow: develop a product concept, generate a script, create an avatar-led video, refine the visuals, and prepare content for Instagram. Search-interest analysis and team communication support the creative process within the same application.
+
 ## Core capabilities
 
 | Capability | What users can do |
@@ -48,3 +56,24 @@ INNOVA brings content generation, avatar video production, product imagery, mark
 ## Architecture
 
 ![INNOVA architecture showing the React workspace, Express API, market analyzer, cloud integrations, and connected services](docs/images/innova-architecture.png)
+
+### Service responsibilities
+
+| Component | Responsibility |
+| --- | --- |
+| **React workspace** | Content creation, editing controls, media previews, and generation-status updates. |
+| **Express API** | AI provider orchestration, authentication routes, media processing, chat, payments, and publishing. |
+| **Python research service** | Google Trends retrieval, query classification, and search-interest summaries. |
+| **Data services** | MongoDB application records, Firebase authentication integration, and Supabase draft storage. |
+
+### Engineering depth
+
+The project combines asynchronous AI generation, server-side media processing, real-time messaging, and scheduled publishing across a React, Node.js, and Python stack. Its engineering focus is coordinating these systems into a coherent creative workflow.
+
+## Local setup
+
+The [setup guide](docs/SETUP.md) covers dependencies, service configuration, launch commands, and platform-specific adjustments. [Environment templates](docs/config/) provide a starting point for configuring development accounts and integrations.
+
+## Evaluation approach
+
+The [evaluation plan](docs/EVALUATION.md) defines repeatable checks for video-generation turnaround, export quality, search-data calculations, and user task completion. It provides a structured way to capture technical performance and usability evidence as the project develops.
